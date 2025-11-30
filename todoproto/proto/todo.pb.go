@@ -10,6 +10,7 @@ import (
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	sync "sync"
 )
@@ -456,11 +457,15 @@ var file_todoproto_proto_todo_proto_depIdxs = []int32{
 	0, // 0: todoproto.TodoProtoService.NextDate:input_type -> todoproto.NextDateRequest
 	2, // 1: todoproto.TodoProtoService.AllTasks:input_type -> todoproto.TaskRequest
 	4, // 2: todoproto.TodoProtoService.AddTask:input_type -> todoproto.AddTaskRequest
-	1, // 3: todoproto.TodoProtoService.NextDate:output_type -> todoproto.NextDateResponse
-	3, // 4: todoproto.TodoProtoService.AllTasks:output_type -> todoproto.AllTasksResponse
-	5, // 5: todoproto.TodoProtoService.AddTask:output_type -> todoproto.AddTaskResponse
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
+	6, // 3: todoproto.TodoProtoService.FindId:input_type -> todoproto.FindIdRequest
+	8, // 4: todoproto.TodoProtoService.DeleteTask:input_type -> todoproto.DeleteTaskRequest
+	1, // 5: todoproto.TodoProtoService.NextDate:output_type -> todoproto.NextDateResponse
+	3, // 6: todoproto.TodoProtoService.AllTasks:output_type -> todoproto.AllTasksResponse
+	5, // 7: todoproto.TodoProtoService.AddTask:output_type -> todoproto.AddTaskResponse
+	7, // 8: todoproto.TodoProtoService.FindId:output_type -> todoproto.FindIdResponse
+	9, // 9: todoproto.TodoProtoService.DeleteTask:output_type -> google.protobuf.Empty
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -544,6 +549,42 @@ func file_todoproto_proto_todo_proto_init() {
 				return nil
 			}
 		}
+		file_todo_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*FindIdRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_todo_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*FindIdResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_todo_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*DeleteTaskRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -551,7 +592,7 @@ func file_todoproto_proto_todo_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_todoproto_proto_todo_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
