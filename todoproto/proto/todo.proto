@@ -2,7 +2,19 @@ syntax = "proto3";
 
 package todoproto;
 
+import "google/api/annotations.proto";
+// import "protoc-ben-openapiv2/options/annotations.proto";
+
 option go_package = "github.com/Vova4o/todogrpc/todoproto/proto";
+
+// option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+//     info:{
+//         version: "1.0";
+//     };
+//     external_docs: {
+//         url: 
+//     }
+// };
 
 message NextDateRequest {
     string now = 1;
@@ -38,7 +50,9 @@ message AddTaskResponse {
 }
 
 service TodoProtoService {
-    rpc NextDate(NextDateRequest) returns (NextDateResponse);
+    rpc NextDate(NextDateRequest) returns (NextDateResponse) {
+        option (google.api.http) = { get: "/api/nextdate" };
+    }
     rpc AllTasks(TaskRequest) returns (stream AllTasksResponse);
     rpc AddTask(AddTaskRequest) returns (AddTaskResponse);
 }
