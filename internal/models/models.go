@@ -7,5 +7,5 @@ type DBTask struct {
 	Title   string `db:"title" json:"title"`
 	Comment string `db:"comment" json:"comment"`
 	Repeat  string `db:"repeat" json:"repeat"`
+	Phone  string `db:"phone" json:"phone"`
 }
-
